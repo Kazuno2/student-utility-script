@@ -29,3 +29,27 @@ const filterStudents = (students, minScore) => {
 };
 
 console.log(filterStudents(students, 80));
+
+
+const averageScore = (students) => {
+
+    // Step 1: Check if the array is empty
+
+if (students.length === 0) {
+    return 0;
+}
+    // Step 2: Extract the scores using map()
+
+const scores = students.map(s => s.score);
+    // Step 3: Calculate the total using reduce()
+
+const total = scores.reduce((sum, n) => sum + n, 0);
+    // Step 4: Calculate the average
+
+const average = total / students.length;
+    // Step 5: Round to two decimal places
+return Number(average.toFixed(2));
+};
+console.log(averageScore(students));
+
+console.log(averageScore([]));
