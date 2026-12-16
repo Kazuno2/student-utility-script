@@ -53,3 +53,14 @@ return Number(average.toFixed(2));
 console.log(averageScore(students));
 
 console.log(averageScore([]));
+
+const searchByName = (students, query) => {
+    return students.filter(s =>
+        s.name.toLowerCase().includes(query.toLowerCase())
+    );
+};
+
+// Test the searchByName function
+console.log(searchByName(students, "sam"));
+console.log(searchByName(students, "HAN"));
+console.log(searchByName(students, "ar"));
